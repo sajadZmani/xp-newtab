@@ -1,7 +1,13 @@
 import { create } from "zustand";
 import { getDefaultValue } from "./functions/helpers";
 import { saveData, hasStorageErrors } from "./functions/storage";
-import type { DesktopIcon, DesktopWindow, Setter, Settings } from "./types";
+import type {
+  CalendarPosition,
+  DesktopIcon,
+  DesktopWindow,
+  Setter,
+  Settings,
+} from "./types";
 
 interface Store {
   isEditModeOn: boolean;
@@ -14,6 +20,8 @@ interface Store {
   setIconData: Setter<DesktopIcon[]>;
   windowData: DesktopWindow[];
   setWindowData: Setter<DesktopWindow[]>;
+  calendarData: CalendarPosition | null;
+  setCalendarData: Setter<CalendarPosition | null>;
   focusedWindow: number;
   setFocusedWindow: (value: number) => void;
   storageError: boolean;
@@ -52,6 +60,17 @@ export const useStore = create<Store>((set) => ({
       return {
         windowData,
         storageError: !saveData("windowData", windowData) || hasStorageErrors(),
+      };
+    }),
+  calendarData: getDefaultValue("calendarData"),
+  setCalendarData: (value) =>
+    set((state) => {
+      const calendarData =
+        typeof value === "function" ? value(state.calendarData) : value;
+      return {
+        calendarData,
+        storageError:
+          !saveData("calendarData", calendarData) || hasStorageErrors(),
       };
     }),
   focusedWindow: 0,

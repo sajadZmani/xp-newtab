@@ -17,7 +17,7 @@ import Startbar from "./components/Startbar";
 import { theme } from "./styles/theme";
 import { useStore } from "./Store";
 import { toggleEditOnKeyPress } from "./functions/helpers";
-import TopBanner from "./components/TopBanner";
+import PersianDate from "./components/PersianDate";
 
 function App() {
   const isSettingsShowing = useStore((state) => state.isSettingsShowing);
@@ -53,7 +53,6 @@ function App() {
         />
 
         {isSettingsShowing && <SettingsWindow settingsData={settingsData} />}
-        <TopBanner />
         {backgroundImage.error && (
           <div role="alert">{backgroundImage.error}</div>
         )}
@@ -75,6 +74,7 @@ function App() {
         <Wrapper id="wrapper" windowsOS={settingsData["windowsOS"]}>
           <RenderWindows />
           <RenderIcons />
+          <PersianDate />
         </Wrapper>
         <Startbar />
       </ThemeProvider>

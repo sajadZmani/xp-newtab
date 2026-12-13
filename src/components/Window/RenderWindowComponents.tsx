@@ -23,6 +23,8 @@ const Editor = lazy(() => import("../Editor"));
 import Image from "../Image";
 import YouTubeVideo from "../YouTubeVideo";
 import SearchBar from "../SearchBar";
+import Note from "../Note";
+import Translator from "../Translator";
 import { replaceDesiredWindowItem } from "../../functions/helpers";
 import { useStore } from "../../Store";
 const KanbanBoard = lazy(() => import("../KanbanBoard"));
@@ -39,6 +41,10 @@ function getComponent(
     return <YouTubeVideo windowItem={componentObj} windowObj={windowItem} />;
   } else if (componentObj["componentName"] === "Search Bar") {
     return <SearchBar windowItem={componentObj} windowObj={windowItem} />;
+  } else if (componentObj["componentName"] === "Note") {
+    return <Note windowItem={componentObj} windowObj={windowItem} />;
+  } else if (componentObj["componentName"] === "Translator") {
+    return <Translator windowItem={componentObj} windowObj={windowItem} />;
   } else if (componentObj["componentName"] === "Kanban Board") {
     return <KanbanBoard componentObj={componentObj} windowItem={windowItem} />;
   }
@@ -65,7 +71,15 @@ function RenderWindowComponents({
     .map((item) => item["id"])
     .map((componentId, index) => {
       return (
-        <SortableItem id={componentId} key={componentId}>
+        <SortableItem
+          id={componentId}
+          key={componentId}
+          fill={
+            componentsArr.length === 1 &&
+            (componentsArr[index].componentName === "Note" ||
+              componentsArr[index].componentName === "Translator")
+          }
+        >
           <ComponentBoundary
             isEditModeOn={isEditModeOn}
             onDelete={() =>

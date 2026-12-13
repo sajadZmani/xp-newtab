@@ -17,6 +17,10 @@ export interface DesktopIcon {
   yCoord: number;
   redirect: string;
 }
+export interface CalendarPosition {
+  xCoord: number;
+  yCoord: number;
+}
 export interface TextItem {
   id: number;
   componentName: "Text";
@@ -36,11 +40,25 @@ export interface VideoItem {
   src: string;
 }
 export type SearchEngine = "Google" | "DuckDuckGo" | "Bing";
+export type Language = "en" | "fa";
 export interface SearchItem {
   id: number;
   componentName: "Search Bar";
   engine: SearchEngine;
   action: string;
+}
+export interface NoteItem {
+  id: number;
+  componentName: "Note";
+  text: string;
+}
+export interface TranslatorItem {
+  id: number;
+  componentName: "Translator";
+  source: string;
+  result: string;
+  from: Language;
+  to: Language;
 }
 export interface KanbanCard {
   id: number;
@@ -55,7 +73,13 @@ export interface KanbanBoardItem {
   columnHeaders: ColumnHeaders;
 }
 export type WindowComponent =
-  TextItem | ImageItem | VideoItem | SearchItem | KanbanBoardItem;
+  | TextItem
+  | ImageItem
+  | VideoItem
+  | SearchItem
+  | NoteItem
+  | TranslatorItem
+  | KanbanBoardItem;
 export interface DesktopWindow {
   id: number;
   windowTitle: string;

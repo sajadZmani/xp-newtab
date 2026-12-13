@@ -46,6 +46,21 @@ export function createComponent(
         engine: "Google",
         action: "https://www.google.com/search",
       };
+    case "Note":
+      return {
+        id,
+        componentName: name,
+        text: "",
+      };
+    case "Translator":
+      return {
+        id,
+        componentName: name,
+        source: "",
+        result: "",
+        from: "en",
+        to: "fa",
+      };
     case "Kanban Board":
       return {
         id,

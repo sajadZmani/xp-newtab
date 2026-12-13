@@ -31,6 +31,8 @@ function Window({
 
   const componentData = [
     "Text",
+    "Note",
+    "Translator",
     "Image",
     "Kanban Board",
     "YouTube Video",

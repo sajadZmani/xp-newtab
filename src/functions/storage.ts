@@ -1,5 +1,10 @@
 import * as v from "valibot";
-import type { DesktopIcon, DesktopWindow, Settings } from "../types";
+import type {
+  CalendarPosition,
+  DesktopIcon,
+  DesktopWindow,
+  Settings,
+} from "../types";
 
 const id = v.pipe(v.number(), v.integer(), v.minValue(0));
 const text = v.object({
@@ -25,6 +30,19 @@ const search = v.object({
   componentName: v.literal("Search Bar"),
   engine: v.picklist(["Google", "DuckDuckGo", "Bing"]),
   action: v.string(),
+});
+const note = v.object({
+  id,
+  componentName: v.literal("Note"),
+  text: v.string(),
+});
+const translator = v.object({
+  id,
+  componentName: v.literal("Translator"),
+  source: v.string(),
+  result: v.string(),
+  from: v.picklist(["en", "fa"]),
+  to: v.picklist(["en", "fa"]),
 });
 const board = v.pipe(
   v.object({
@@ -54,7 +72,9 @@ const windowSchema = v.object({
     width: v.pipe(v.number(), v.finite(), v.minValue(1)),
     height: v.pipe(v.number(), v.finite(), v.minValue(1)),
   }),
-  items: v.array(v.union([text, image, video, search, board])),
+  items: v.array(
+    v.union([text, image, video, search, note, translator, board]),
+  ),
 });
 const iconSchema = v.object({
   id,
@@ -71,15 +91,23 @@ const settingsSchema = v.object({
   stylesheet: v.optional(v.string(), ""),
   windowsOS: v.fallback(v.picklist([0, 1, 2]), 0),
 });
+const calendarSchema = v.nullable(
+  v.object({
+    xCoord: v.pipe(v.number(), v.finite()),
+    yCoord: v.pipe(v.number(), v.finite()),
+  }),
+);
 export interface SavedData {
   windowData: DesktopWindow[];
   iconData: DesktopIcon[];
   settingsData: Settings;
+  calendarData: CalendarPosition | null;
 }
 const schemas = {
   windowData: v.array(windowSchema),
   iconData: v.array(iconSchema),
   settingsData: settingsSchema,
+  calendarData: calendarSchema,
 } satisfies { [K in keyof SavedData]: v.GenericSchema<unknown, SavedData[K]> };
 const legacyAssetRoot =
   "https://storage.googleapis.com/etesam-public/Windows-XP-Newtab/";
@@ -109,7 +137,7 @@ export function parseSavedData<K extends keyof SavedData>(
   } else if (key === "iconData") {
     for (const icon of parsed as DesktopIcon[])
       icon.src = migrateAsset(icon.src);
-  } else {
+  } else if (key === "windowData") {
     for (const window of parsed as DesktopWindow[]) {
       for (const item of window.items)
         if (item.componentName === "Image") item.src = migrateAsset(item.src);

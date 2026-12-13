@@ -36,6 +36,7 @@ export function getDefaultValue<K extends keyof SavedData>(
       stylesheet: "",
       windowsOS: 0,
     },
+    calendarData: null,
   };
   return lookForStoredValue ? readSavedData(key, defaults[key]) : defaults[key];
 }
@@ -58,6 +59,65 @@ export function replaceDesiredWindowItem<T extends { id: number }>(
 ) {
   const index = items.findIndex((candidate) => candidate.id === item.id);
   if (index !== -1) items[index] = item;
+}
+export function addNoteWindow(
+  _data: DesktopWindow[],
+  setData: Setter<DesktopWindow[]>,
+  setFocusedWindow?: (id: number) => void,
+) {
+  let id = 0;
+  setData((current) => {
+    id = getMaxId(current) + 1;
+    const offset = (current.length % 6) * 26;
+    return [
+      ...current,
+      {
+        id,
+        windowTitle: "Note",
+        xCoord: 70 + offset,
+        yCoord: 90 + offset,
+        hidden: false,
+        items: [{ id, componentName: "Note", text: "" }],
+        isMaximized: false,
+        size: { width: 340, height: 300 },
+      },
+    ];
+  });
+  setFocusedWindow?.(id);
+}
+export function addTranslatorWindow(
+  _data: DesktopWindow[],
+  setData: Setter<DesktopWindow[]>,
+  setFocusedWindow?: (id: number) => void,
+) {
+  let id = 0;
+  setData((current) => {
+    id = getMaxId(current) + 1;
+    const offset = (current.length % 6) * 26;
+    return [
+      ...current,
+      {
+        id,
+        windowTitle: "Translator",
+        xCoord: 90 + offset,
+        yCoord: 110 + offset,
+        hidden: false,
+        items: [
+          {
+            id,
+            componentName: "Translator",
+            source: "",
+            result: "",
+            from: "en",
+            to: "fa",
+          },
+        ],
+        isMaximized: false,
+        size: { width: 420, height: 360 },
+      },
+    ];
+  });
+  setFocusedWindow?.(id);
 }
 export function addDataItem(
   data: DesktopWindow[],

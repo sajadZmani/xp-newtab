@@ -15,6 +15,7 @@ it("restores saved data and persists direct and functional updates for every des
     windowData: [],
     iconData: [],
     settingsData: { ...getDefaultValue("settingsData", false), windowsOS: 2 },
+    calendarData: { xCoord: 40, yCoord: 60 },
   };
   const entries = new Map(
     Object.entries(saved).map(([key, value]) => [key, JSON.stringify(value)]),
@@ -27,7 +28,8 @@ it("restores saved data and persists direct and functional updates for every des
 
   expect(useStore.getState()).toMatchObject(saved);
 
-  const { setWindowData, setIconData, setSettingsData } = useStore.getState();
+  const { setWindowData, setIconData, setSettingsData, setCalendarData } =
+    useStore.getState();
 
   setWindowData(getDefaultValue("windowData", false));
   setWindowData((current) => [...current, { ...current[0], id: 7 }]);
@@ -37,13 +39,23 @@ it("restores saved data and persists direct and functional updates for every des
   );
   setSettingsData(getDefaultValue("settingsData", false));
   setSettingsData((current) => ({ ...current, backgroundColor: "#abcdef" }));
+  setCalendarData({ xCoord: 120, yCoord: 240 });
 
   expect(useStore.getState().windowData.map((window) => window.id)).toEqual([
     0, 7,
   ]);
   expect(useStore.getState().iconData[0].title).toBe("Saved");
   expect(useStore.getState().settingsData.backgroundColor).toBe("#abcdef");
-  for (const key of ["windowData", "iconData", "settingsData"] as const)
+  expect(useStore.getState().calendarData).toEqual({
+    xCoord: 120,
+    yCoord: 240,
+  });
+  for (const key of [
+    "windowData",
+    "iconData",
+    "settingsData",
+    "calendarData",
+  ] as const)
     expect(JSON.parse(entries.get(key)!)).toEqual(useStore.getState()[key]);
 });
 

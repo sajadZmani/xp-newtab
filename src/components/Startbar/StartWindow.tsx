@@ -44,6 +44,16 @@ function StartWindow({
               setIsStartWindowShowing={setIsStartWindowShowing}
             />
             <WindowsXPStartbarItem
+              identifier="New Note"
+              dataCy="new-note-menu-item"
+              setIsStartWindowShowing={setIsStartWindowShowing}
+            />
+            <WindowsXPStartbarItem
+              identifier="Translator"
+              dataCy="translator-menu-item"
+              setIsStartWindowShowing={setIsStartWindowShowing}
+            />
+            <WindowsXPStartbarItem
               identifier="Add Icon"
               dataCy="add-icon-menu-item"
               setIsStartWindowShowing={setIsStartWindowShowing}
@@ -79,6 +89,16 @@ function StartWindow({
                 dataCy="create-window-menu-item"
               />
               <Windows98StartbarItem
+                identifier="New Note"
+                setIsStartWindowShowing={setIsStartWindowShowing}
+                dataCy="new-note-menu-item"
+              />
+              <Windows98StartbarItem
+                identifier="Translator"
+                setIsStartWindowShowing={setIsStartWindowShowing}
+                dataCy="translator-menu-item"
+              />
+              <Windows98StartbarItem
                 identifier="Add Icon"
                 setIsStartWindowShowing={setIsStartWindowShowing}
                 dataCy="add-icon-menu-item"
@@ -104,6 +124,16 @@ function StartWindow({
             <WindowsXPStartbarItem
               identifier="Create A New Window"
               dataCy="create-window-menu-item"
+              setIsStartWindowShowing={setIsStartWindowShowing}
+            />
+            <WindowsXPStartbarItem
+              identifier="New Note"
+              dataCy="new-note-menu-item"
+              setIsStartWindowShowing={setIsStartWindowShowing}
+            />
+            <WindowsXPStartbarItem
+              identifier="Translator"
+              dataCy="translator-menu-item"
               setIsStartWindowShowing={setIsStartWindowShowing}
             />
             <WindowsXPStartbarItem

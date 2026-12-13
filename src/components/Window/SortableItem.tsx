@@ -9,10 +9,12 @@ function SortableItem({
   children,
   id,
   height,
+  fill,
 }: {
   children: React.ReactNode;
   id: number;
   height?: string;
+  fill?: boolean;
 }) {
   const isEditModeOn = useStore((state) => state.isEditModeOn);
 
@@ -25,12 +27,14 @@ function SortableItem({
     transition,
   } = useSortable({ id: id, disabled: !isEditModeOn });
 
-  const style = {
+  const style: React.CSSProperties = {
     transform: transform
       ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
       : undefined,
     transition,
-    height: height,
+    height: fill ? "100%" : height,
+    display: fill ? "flex" : undefined,
+    flexDirection: fill ? "column" : undefined,
   };
 
   return (

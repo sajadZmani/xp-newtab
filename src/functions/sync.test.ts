@@ -20,7 +20,7 @@ function storageEvent(
   return { key, newValue, storageArea } as StorageEvent;
 }
 
-it.each(["windowData", "iconData", "settingsData"] as const)(
+it.each(["windowData", "iconData", "settingsData", "calendarData"] as const)(
   "synchronizes %s without writing back or changing local UI state",
   async (key) => {
     const { useStore } = await import("../Store");
@@ -30,7 +30,9 @@ it.each(["windowData", "iconData", "settingsData"] as const)(
     const value =
       key === "settingsData"
         ? { ...getDefaultValue(key, false), backgroundColor: "#abcdef" }
-        : [];
+        : key === "calendarData"
+          ? { xCoord: 40, yCoord: 60 }
+          : [];
 
     syncDesktopFromStorage(storageEvent(key, JSON.stringify(value)));
 

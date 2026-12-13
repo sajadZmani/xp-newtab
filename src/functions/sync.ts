@@ -4,11 +4,23 @@ import { parseSavedData } from "./storage";
 
 export function syncDesktopFromStorage(event: StorageEvent) {
   const key = event.key;
-  if (key !== "windowData" && key !== "iconData" && key !== "settingsData")
+  if (
+    key !== "windowData" &&
+    key !== "iconData" &&
+    key !== "settingsData" &&
+    key !== "calendarData"
+  )
     return;
   try {
     if (event.storageArea !== localStorage) return;
-    if (key === "windowData")
+    if (key === "calendarData")
+      useStore.setState({
+        calendarData:
+          event.newValue === null
+            ? getDefaultValue(key, false)
+            : parseSavedData(key, event.newValue),
+      });
+    else if (key === "windowData")
       useStore.setState({
         windowData:
           event.newValue === null

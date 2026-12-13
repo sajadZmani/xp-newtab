@@ -152,8 +152,8 @@ export function InfoTab() {
         <p style={{ marginRight: "0.5rem" }} data-cy="github-text">
           GitHub Link:{" "}
         </p>
-        <a href={"https://github.com/Etesam913/xp-newtab"}>
-          https://github.com/Etesam913/xp-newtab
+        <a href={"https://github.com/sajadZmani/xp-newtab"}>
+          https://github.com/sajadZmani/xp-newtab
         </a>
 
         <p style={{ marginRight: "0.5rem" }} data-cy="firefox-addon-text">

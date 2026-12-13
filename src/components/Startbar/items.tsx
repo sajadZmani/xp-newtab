@@ -14,7 +14,13 @@ import {
 import { FlexContainer } from "../../styles/Layout";
 import newWindowImg from "../../media/new-window-icon.png";
 import newIconImg from "../../media/new-icon-icon.png";
-import { addDataItem } from "../../functions/helpers";
+import noteIconImg from "../../media/note-icon.svg";
+import translatorIconImg from "../../media/translator-icon.svg";
+import {
+  addDataItem,
+  addNoteWindow,
+  addTranslatorWindow,
+} from "../../functions/helpers";
 import { useStore } from "../../Store";
 
 function handleClick(
@@ -34,6 +40,12 @@ function handleClick(
     setIsStartWindowShowing(false);
   } else if (identifier === "Create A New Window") {
     addDataItem(windowData, setWindowData, "window", setFocusedWindow);
+    setIsStartWindowShowing(false);
+  } else if (identifier === "New Note") {
+    addNoteWindow(windowData, setWindowData, setFocusedWindow);
+    setIsStartWindowShowing(false);
+  } else if (identifier === "Translator") {
+    addTranslatorWindow(windowData, setWindowData, setFocusedWindow);
     setIsStartWindowShowing(false);
   } else if (identifier === "Add Icon") {
     addDataItem(iconData, setIconData, "icon");
@@ -91,6 +103,16 @@ export function WindowsXPStartbarItem({
         )}
         {identifier === "Create A New Window" && (
           <StartItemIcon width={"32px"} height={"32px"} src={newWindowImg} />
+        )}
+        {identifier === "New Note" && (
+          <StartItemIcon width={"32px"} height={"32px"} src={noteIconImg} />
+        )}
+        {identifier === "Translator" && (
+          <StartItemIcon
+            width={"32px"}
+            height={"32px"}
+            src={translatorIconImg}
+          />
         )}
         {identifier === "Add Icon" && (
           <StartItemIcon width={"32px"} height={"32px"} src={newIconImg} />
@@ -152,6 +174,16 @@ export function Windows98StartbarItem({
         )}
         {identifier === "Create A New Window" && (
           <StartItemIcon width={"32px"} height={"32px"} src={newWindowImg} />
+        )}
+        {identifier === "New Note" && (
+          <StartItemIcon width={"32px"} height={"32px"} src={noteIconImg} />
+        )}
+        {identifier === "Translator" && (
+          <StartItemIcon
+            width={"32px"}
+            height={"32px"}
+            src={translatorIconImg}
+          />
         )}
         {identifier === "Add Icon" && (
           <StartItemIcon width={"32px"} height={"32px"} src={newIconImg} />
